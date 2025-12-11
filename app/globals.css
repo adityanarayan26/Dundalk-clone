@@ -1,26 +1,47 @@
 @import "tailwindcss";
 
+/* --- 1. DEFINE YOUR PALETTE HERE --- */
+@theme {
+
+
+  /* LINK THE FONTS HERE */
+  --font-sans: var(--font-sans);    /* Uses Inter */
+  --font-serif: var(--font-serif);  /* Uses DM Serif Display */
+
+  /* A. Brand Greens */
+  --color-dundalk-green: #0F6B4D;      /* Primary Buttons & Headers */
+  --color-dundalk-soft: #4BAF8C;       /* Hover states */
+  --color-dundalk-mint: #E8F6F2;       /* Light backgrounds */
+
+  /* B. Coastal Blues */
+  --color-dundalk-blue: #1E4F8A;       /* Map accents */
+  --color-dundalk-sky: #F4F9FF;        /* Very light blue bg */
+
+  /* C. Warm Accents (Gold/Amber) */
+  --color-dundalk-gold: #D4A857;       /* Premium badges/text */
+  --color-dundalk-amber: #F6E7C4;      /* Deal/Promo Backgrounds */
+
+  /* D. Neutrals (Text) */
+  --color-dundalk-charcoal: #222222;   /* Main headings */
+  --color-dundalk-slate: #444444;      /* Body text */
+  --color-dundalk-grey: #B8B8B8;       /* Borders/Icons */
+
+  /* Fonts (Optional: Matches the 'Classy' look) */
+  --font-serif: Georgia, 'Times New Roman', serif;
+  --font-sans: Inter, system-ui, sans-serif;
+}
+
+/* --- 2. FORCE LIGHT MODE & DEFAULTS --- */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* This ensures the cream/white look always */
+  --background: #FDFDFD; 
+  --foreground: #222222;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  /* Prevent horizontal scroll on mobile */
+  overflow-x: hidden; 
 }
